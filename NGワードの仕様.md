@@ -7,7 +7,7 @@
 
 ### レス
 * `名前 + メール + 時刻 + ID + 本文`の形式です。以下に[read.crx総合 part7](http://jbbs.shitaraba.net/bbs/read.cgi/computer/42710/1427637506/)より`NG機能`をキーワードに参照した例を示します。
-* 本文中の改行が`<br>`で表現されています。
+* 本文中の改行が`<br>`で表現されています。(5chの場合は`<br>`の前後にスペースが1つ、文末にもスペースが1つ付加されるので注意が必要)
 
 ```
 名無しさん sage 2015/05/04(月) 23:38:44 ID:8srSheE. NG機能ってスレタイには無効になってる？<br>キーワード設定するとレスは表示されないんだけど、<br>板開いた時のスレ一覧にはNG対象のスレも表示される
@@ -177,6 +177,9 @@ RegExpBody:(<br>.*){2,}
 
 #### NG除外レス番号
 * 各NG指定の前に`ignoreResNumber:`プレフィックスを付けることによって、指定したレス番をNG行にしないようにします。
+* `ignoreResNumber:`専用プレフィックス`Auto:`を使用して、プログラムによる自動NGを除外指定することができます。
+* `Auto:`プレフィックスには`$(`と`):`で囲むことによりNGの種類を指定することができます。何も指定しなければ全ての自動NGを除外します。
+* `Auto:`プレフィックスに指定可能なNGの種類は、`chain`(連鎖NG)・`chainID`(IDの連鎖)・`chainSLIP`(SLIPの連鎖)・`repeatMessage`(連投レス)・`forwordLink`(前方参照)、です。
 * 以下に指定例を示します。
 
 ```
@@ -184,6 +187,27 @@ Comment: リンクを含むレスは表示しない。但し、1は除外
 ignoreResNumber:1,ttp:
 Comment: 3行以上あるレスは表示しない。但し、1-10は除外
 ignoreResNumber:1-10,RegExp:(<br>.*){2,}
+Comment: 1は全ての自動NGを除外します。
+ignoreResNumber:1,Auto:
+Comment: 2-10は連鎖NGとIDの連鎖・SLIPの連鎖を除外
+ignoreResNumber:2-10,Auto:$(chain,chainID,chainSLIP):
+```
+
+#### 指定NG機能の除外指定
+* 各NG指定に`ignoreNgType:`プレフィックスを付けることによって、特定のNG機能を除外指定することができます。
+* `ignoreNgType:`プレフィックスには`$(`と`):`で囲むことによりNGの種類を指定することができます。何も指定が無い場合は全てのNGを意味します。
+* NGの種類には、自動NG(`chain`,`chainID`,`chainSLIP`,`repeatMessage`,`forwordLink`)以外にも`name`,`mail`,`id`,`slip`,`word`,`regExp`,`regExpName`,`regExpMail`,`regExpID`,`regExpSlip`,`regExpBody`が指定可能です。
+* 以下に指定例を示します。
+
+```
+Comment: 「書き込みテスト」スレでは全てのNG機能を実行しない
+ignoreNgType:Title:書き込みテスト
+Comment: 「テスト」スレでは連鎖IDと連鎖SLIPを実行しない
+ignoreNgType:$(chainID,chainSLIP):Title:テスト
+Comment: 複数アンカーが存在する場合は連鎖NGを実行しない
+ignoreNgType:$(chain):RegExpBody:(>>[\d]+.*){2,}
+Comment: 本文に「おはよう」が含まれる場合は連投レスとしない
+ignoreNgType:$(repeatMessage):おはよう
 ```
 
 ### Tips
