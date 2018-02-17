@@ -179,7 +179,7 @@ RegExpBody:(<br>.*){2,}
 * 各NG指定の前に`ignoreResNumber:`プレフィックスを付けることによって、指定したレス番をNG行にしないようにします。
 * `ignoreResNumber:`専用プレフィックス`Auto:`を使用して、プログラムによる自動NGを除外指定することができます。
 * `Auto:`プレフィックスには`$(`と`):`で囲むことによりNGの種類を指定することができます。何も指定しなければ全ての自動NGを除外します。
-* `Auto:`プレフィックスに指定可能なNGの種類は、`chain`(連鎖NG)・`chainID`(IDの連鎖)・`chainSLIP`(SLIPの連鎖)・`repeatMessage`(連投レス)・`forwordLink`(前方参照)、です。
+* `Auto:`プレフィックスに指定可能なNGの種類は、`chain`(連鎖NG)・`chainID`(IDの連鎖)・`chainSLIP`(SLIPの連鎖)・`nothinID`(IDなし)・`nothingSLIP`(SLIPなし)・`repeatMessage`(連投レス)・`forwordLink`(前方参照)、です。
 * 以下に指定例を示します。
 
 ```
@@ -196,7 +196,7 @@ ignoreResNumber:2-10,Auto:$(chain,chainID,chainSLIP):
 #### 指定NG機能の除外指定
 * 各NG指定に`ignoreNgType:`プレフィックスを付けることによって、特定のNG機能を除外指定することができます。
 * `ignoreNgType:`プレフィックスには`$(`と`):`で囲むことによりNGの種類を指定することができます。何も指定が無い場合は全てのNGを意味します。
-* NGの種類には、自動NG(`chain`,`chainID`,`chainSLIP`,`repeatMessage`,`forwordLink`)以外にも`name`,`mail`,`id`,`slip`,`word`,`regExp`,`regExpName`,`regExpMail`,`regExpID`,`regExpSlip`,`regExpBody`が指定可能です。
+* NGの種類には、自動NG(`chain`,`chainID`,`chainSLIP`,`nothingID`,`nothingSLIP`,`repeatMessage`,`forwordLink`)以外にも`name`,`mail`,`id`,`slip`,`word`,`regExp`,`regExpName`,`regExpMail`,`regExpID`,`regExpSlip`,`regExpBody`が指定可能です。
 * 以下に指定例を示します。
 
 ```
